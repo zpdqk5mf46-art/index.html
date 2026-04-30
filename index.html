@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentru Iubita Mea ❤️</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #c9184a;
+            --bg-gradient: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .floating-heart {
+            position: fixed;
+            color: var(--primary-color);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 4s linear forwards;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            width: 90%;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 2px solid white;
+        }
+
+        h1 { color: var(--secondary-color); margin-bottom: 5px; }
+        p.intro { font-style: italic; color: #666; }
+
+        /* Cronometru */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .timer-item {
+            background: white;
+            padding: 15px 5px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.1);
+            border: 1px solid #ffccd5;
+        }
+
+        .timer-number {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .timer-label { font-size: 0.7rem; text-transform: uppercase; color: #888; }
+
+        /* Mesaje */
+        .message-box {
+            min-height: 80px;
+            margin: 25px 0;
+            padding: 20px;
+            border-left: 5px solid var(--primary-color);
+            background: #fff8f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        button:hover { background: var(--secondary-color); transform: scale(1.05); }
+
+        .footer { font-size: 0.8rem; color: #999; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Te iubesc, pui! ❤️</h1>
+        <p class="intro">Fiecare secundă cu tine este o binecuvântare.</p>
+
+        <div class="timer-grid">
+            <div class="timer-item">
+                <span class="timer-number" id="days">0</span>
+                <span class="timer-label">Zile</span>
+            </div>
+            <div class="timer-item">
+                <span class="timer-number" id="hours">0</span>
+                <span class="timer-label">Ore</span>
+            </div>
+            <div class="timer-item">
+                <span class="timer-number" id="minutes">0</span>
+                <span class="timer-label">Min</span>
+            </div>
+            <div class="timer-item">
+                <span class="timer-number" id="seconds">0</span>
+                <span class="timer-label">Sec</span>
+            </div>
+        </div>
+
+        <p>Suntem împreună de la data de 15.12.2024</p>
+
+        <div class="message-box" id="love-message">
+            Apasă butonul de mai jos pentru un motiv pentru care te iubesc!
+        </div>
+
+        <button onclick="showNextMessage()">Apasă aici 💌</button>
+        
+        <p class="footer">Creat cu toată dragostea din lume pentru tine.</p>
+    </div>
+
+    <script>
+        // DATA START: 15 Decembrie 2024, 22:29
+        // Luna în JS începe de la 0 (Decembrie = 11)
+        const startDate = new Date(2024, 11, 15, 22, 29, 0);
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = d;
+            document.getElementById('hours').innerText = h;
+            document.getElementById('minutes').innerText = m;
+            document.getElementById('seconds').innerText = s;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        const messages = [
+            "Te iubesc pentru că ești singura persoană care mă înțelege din priviri.",
+            "Te iubesc pentru că ai cel mai frumos suflet pe care l-am cunoscut.",
+            "Ești motivul pentru care zâmbesc în fiecare dimineață.",
+            "Iubesc felul în care mă faci să mă simt în siguranță.",
+            "Ești cea mai frumoasă femeie, atât la interior cât și la exterior.",
+            "Îți mulțumesc că ești lângă mine la fiecare pas.",
+            "Abia aștept să construim un viitor minunat împreună!",
+            "Ești liniștea mea în toată nebunia acestei lumi.",
+            "Mă îndrăgostesc de tine din nou, în fiecare zi.",
+            "Ești cel mai bun lucru care mi s-a întâmplat vreodată!"
+        ];
+
+        function showNextMessage() {
+            const box = document.getElementById('love-message');
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            box.innerText = randomMsg;
+            
+            // Efect vizual de puls la schimbare
+            box.style.transform = "scale(1.05)";
+            setTimeout(() => box.style.transform = "scale(1)", 200);
+        }
+
+        // Generare inimi pe fundal
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.classList.add('floating-heart');
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        setInterval(createHeart, 600);
+    </script>
+</body>
+</html>
